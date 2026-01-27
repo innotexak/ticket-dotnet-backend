@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{5E9F127D-9E9B-49E7-A779-84FE9896B6FD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "API", "API", "{74D43574-FCC2-4531-B513-479F4B61AC0D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{0BAB2EF9-19C3-4CCB-81B0-C1210CAF2D1F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{1311479B-1EEB-4196-849D-C7BBD42C5BCC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeiTicket.TicketManagement.Domain", "TeiTicke.TicketManagement.Domain\TeiTicket.TicketManagement.Domain.csproj", "{794503FE-6388-4B72-814D-A72FC42DFB33}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeiTicket.TicketManagement.Application", "TeiTicket.TicketManagement.Application\TeiTicket.TicketManagement.Application.csproj", "{69E69205-B8BA-4E09-A20B-232C99B620CD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{794503FE-6388-4B72-814D-A72FC42DFB33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{794503FE-6388-4B72-814D-A72FC42DFB33}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{794503FE-6388-4B72-814D-A72FC42DFB33}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{794503FE-6388-4B72-814D-A72FC42DFB33}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69E69205-B8BA-4E09-A20B-232C99B620CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69E69205-B8BA-4E09-A20B-232C99B620CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69E69205-B8BA-4E09-A20B-232C99B620CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69E69205-B8BA-4E09-A20B-232C99B620CD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{74D43574-FCC2-4531-B513-479F4B61AC0D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{0BAB2EF9-19C3-4CCB-81B0-C1210CAF2D1F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{1311479B-1EEB-4196-849D-C7BBD42C5BCC} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{794503FE-6388-4B72-814D-A72FC42DFB33} = {1311479B-1EEB-4196-849D-C7BBD42C5BCC}
+		{69E69205-B8BA-4E09-A20B-232C99B620CD} = {1311479B-1EEB-4196-849D-C7BBD42C5BCC}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0BC358A4-4F66-4415-A7F9-0E058766EEE4}
+	EndGlobalSection
+EndGlobal
