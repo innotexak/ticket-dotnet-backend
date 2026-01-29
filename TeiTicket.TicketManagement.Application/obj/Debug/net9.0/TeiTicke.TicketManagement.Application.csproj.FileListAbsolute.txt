@@ -1,0 +1,15 @@
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\bin\Debug\net9.0\TeiTicke.TicketManagement.Application.deps.json
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\bin\Debug\net9.0\TeiTicke.TicketManagement.Application.dll
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\bin\Debug\net9.0\TeiTicke.TicketManagement.Application.pdb
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\bin\Debug\net9.0\TeiTicket.TicketManagement.Domain.dll
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\bin\Debug\net9.0\TeiTicket.TicketManagement.Domain.pdb
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\TeiTicke.TicketManagement.Application.csproj.AssemblyReference.cache
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\TeiTicke.TicketManagement.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\TeiTicke.TicketManagement.Application.AssemblyInfoInputs.cache
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\TeiTicke.TicketManagement.Application.AssemblyInfo.cs
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\TeiTicke.TicketManagement.Application.csproj.CoreCompileInputs.cache
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\TeiTicke.564989DA.Up2Date
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\TeiTicke.TicketManagement.Application.dll
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\refint\TeiTicke.TicketManagement.Application.dll
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\TeiTicke.TicketManagement.Application.pdb
+C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application\obj\Debug\net9.0\ref\TeiTicke.TicketManagement.Application.dll

@@ -1,9 +1,5 @@
 ﻿
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 using AutoMapper;
 using MediatR;
 using TeiTicke.TicketManagement.Domain.Entities;
@@ -11,7 +7,7 @@ using TeiTicket.TicketManagement.Application.Contracts.Persistence;
 
 namespace TeiTicket.TicketManagement.Application.Features.Events.Commands.DeleteEvent
 {
-    public class DeleteEventCommandHandler: IRequestHandler<DeleteEventCommand>
+    public class DeleteEventCommandHandler: IRequestHandler<DeleteEventCommand, Unit>
     {
         private readonly IMapper _mapper;
         private readonly IAsyncRepository<Event> _eventRepository;

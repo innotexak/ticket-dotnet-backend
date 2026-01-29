@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TeiTicke.TicketManagement.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+01caa75b7d16f99f1a9f9387dfa777dac284f097")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+95678d558b71ab7039dd188ca3a86703c4c0dc42")]
 [assembly: System.Reflection.AssemblyProductAttribute("TeiTicke.TicketManagement.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TeiTicke.TicketManagement.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

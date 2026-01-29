@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36811.4 d17.14
+VisualStudioVersion = 17.14.36811.4
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
@@ -17,6 +17,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeiTicket.TicketManagement.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeiTicket.TicketManagement.Application", "TeiTicket.TicketManagement.Application\TeiTicket.TicketManagement.Application.csproj", "{69E69205-B8BA-4E09-A20B-232C99B620CD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeiTicket.TicketManagement.Persistence", "TeiTicket.TicketManagement.Persistence\TeiTicket.TicketManagement.Persistence.csproj", "{048B29C9-B93F-489A-B423-90116E55E261}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeiTicket.TicketManagement.Infrastructure", "TeiTicket.TicketManagement.Infrastructure\TeiTicket.TicketManagement.Infrastructure.csproj", "{49203635-8ADD-491C-B566-F9DF33E1CB3F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeiTicket.TicketManagement.Api", "TeiTicket.TicketManagement.Api\TeiTicket.TicketManagement.Api.csproj", "{185D6947-62CA-4DCA-AA10-8095C05DA8D1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -31,6 +37,18 @@ Global
 		{69E69205-B8BA-4E09-A20B-232C99B620CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{69E69205-B8BA-4E09-A20B-232C99B620CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{69E69205-B8BA-4E09-A20B-232C99B620CD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{048B29C9-B93F-489A-B423-90116E55E261}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{048B29C9-B93F-489A-B423-90116E55E261}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{048B29C9-B93F-489A-B423-90116E55E261}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{048B29C9-B93F-489A-B423-90116E55E261}.Release|Any CPU.Build.0 = Release|Any CPU
+		{49203635-8ADD-491C-B566-F9DF33E1CB3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{49203635-8ADD-491C-B566-F9DF33E1CB3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{49203635-8ADD-491C-B566-F9DF33E1CB3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{49203635-8ADD-491C-B566-F9DF33E1CB3F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{185D6947-62CA-4DCA-AA10-8095C05DA8D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{185D6947-62CA-4DCA-AA10-8095C05DA8D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{185D6947-62CA-4DCA-AA10-8095C05DA8D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{185D6947-62CA-4DCA-AA10-8095C05DA8D1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -41,6 +59,9 @@ Global
 		{1311479B-1EEB-4196-849D-C7BBD42C5BCC} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{794503FE-6388-4B72-814D-A72FC42DFB33} = {1311479B-1EEB-4196-849D-C7BBD42C5BCC}
 		{69E69205-B8BA-4E09-A20B-232C99B620CD} = {1311479B-1EEB-4196-849D-C7BBD42C5BCC}
+		{048B29C9-B93F-489A-B423-90116E55E261} = {0BAB2EF9-19C3-4CCB-81B0-C1210CAF2D1F}
+		{49203635-8ADD-491C-B566-F9DF33E1CB3F} = {0BAB2EF9-19C3-4CCB-81B0-C1210CAF2D1F}
+		{185D6947-62CA-4DCA-AA10-8095C05DA8D1} = {74D43574-FCC2-4531-B513-479F4B61AC0D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {0BC358A4-4F66-4415-A7F9-0E058766EEE4}

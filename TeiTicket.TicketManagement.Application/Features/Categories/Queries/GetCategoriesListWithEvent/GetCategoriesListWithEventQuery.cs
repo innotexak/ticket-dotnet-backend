@@ -9,6 +9,11 @@ namespace TeiTicket.TicketManagement.Application.Features.Categories.Queries.Get
 {
     public class GetCategoriesListWithEventQuery: IRequest<List<CategoryEventListVm>>
     {
+        public GetCategoriesListWithEventQuery(bool includeHistory)
+        {
+            IncludeHistory = includeHistory;
+        }
+
         public bool IncludeHistory { get; set; }
         }
 }
