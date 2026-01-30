@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\innocent.akuh\\Desktop\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj": {}
+    "C:\\Users\\innocent.akuh\\Desktop\\teiticket\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj": {}
   },
   "projects": {
-    "C:\\Users\\innocent.akuh\\Desktop\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj": {
+    "C:\\Users\\innocent.akuh\\Desktop\\teiticket\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\innocent.akuh\\Desktop\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\innocent.akuh\\Desktop\\teiticket\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj",
         "projectName": "TeiTicket.TicketManagement.Domain",
-        "projectPath": "C:\\Users\\innocent.akuh\\Desktop\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj",
+        "projectPath": "C:\\Users\\innocent.akuh\\Desktop\\teiticket\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj",
         "packagesPath": "C:\\Users\\innocent.akuh\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\innocent.akuh\\Desktop\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\obj\\",
+        "outputPath": "C:\\Users\\innocent.akuh\\Desktop\\teiticket\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

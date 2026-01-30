@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "IwBAo1LH3Ns=",
+  "dgSpecHash": "3wXbk3RHCuE=",
   "success": true,
-  "projectFilePath": "C:\\Users\\innocent.akuh\\Desktop\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj",
+  "projectFilePath": "C:\\Users\\innocent.akuh\\Desktop\\teiticket\\TeiTicket.TicketManagement\\TeiTicke.TicketManagement.Domain\\TeiTicket.TicketManagement.Domain.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\innocent.akuh\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\innocent.akuh\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

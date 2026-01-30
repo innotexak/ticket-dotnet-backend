@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "MgIpGEaRoLw=",
+  "dgSpecHash": "bJi+Yo4P9bQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\innocent.akuh\\Desktop\\TeiTicket.TicketManagement\\TeiTicket.TicketManagement.Application\\TeiTicket.TicketManagement.Application.csproj",
+  "projectFilePath": "C:\\Users\\innocent.akuh\\Desktop\\teiticket\\TeiTicket.TicketManagement\\TeiTicket.TicketManagement.Application\\TeiTicket.TicketManagement.Application.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\innocent.akuh\\.nuget\\packages\\automapper\\11.0.0\\automapper.11.0.0.nupkg.sha512",
+    "C:\\Users\\innocent.akuh\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\innocent.akuh\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\11.0.0\\automapper.extensions.microsoft.dependencyinjection.11.0.0.nupkg.sha512",
     "C:\\Users\\innocent.akuh\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\innocent.akuh\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

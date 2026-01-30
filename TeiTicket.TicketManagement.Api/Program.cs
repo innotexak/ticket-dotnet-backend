@@ -25,8 +25,6 @@ builder.Services.AddCors(options =>
     });
 }); 
 
-
-
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
@@ -52,6 +50,11 @@ app.UseRouting();
 app.UseCors("Open");
 
 app.MapControllers();
-app.MapGet("/", () => "Hello World!");
+app.MapGet("/", () => new
+{
+    Message = "Tei Ticket Management System",
+
+});
+
 
 app.Run();

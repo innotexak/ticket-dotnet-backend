@@ -9,6 +9,6 @@ namespace TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEven
 {
     public class GetEventsListQuery:IRequest<List<EventListVm>>
     {
-
+      
     }
 }

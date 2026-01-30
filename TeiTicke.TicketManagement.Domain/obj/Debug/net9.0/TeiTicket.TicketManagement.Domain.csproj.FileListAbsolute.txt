@@ -21,3 +21,15 @@ C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicke.TicketManagem
 C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\refint\TeiTicket.TicketManagement.Domain.dll
 C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\TeiTicket.TicketManagement.Domain.pdb
 C:\Users\innocent.akuh\Desktop\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\ref\TeiTicket.TicketManagement.Domain.dll
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\bin\Debug\net9.0\TeiTicket.TicketManagement.Domain.deps.json
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\bin\Debug\net9.0\TeiTicket.TicketManagement.Domain.dll
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\bin\Debug\net9.0\TeiTicket.TicketManagement.Domain.pdb
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\TeiTicket.TicketManagement.Domain.csproj.AssemblyReference.cache
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\TeiTicket.TicketManagement.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\TeiTicket.TicketManagement.Domain.AssemblyInfoInputs.cache
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\TeiTicket.TicketManagement.Domain.AssemblyInfo.cs
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\TeiTicket.TicketManagement.Domain.csproj.CoreCompileInputs.cache
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\TeiTicket.TicketManagement.Domain.dll
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\refint\TeiTicket.TicketManagement.Domain.dll
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\TeiTicket.TicketManagement.Domain.pdb
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicke.TicketManagement.Domain\obj\Debug\net9.0\ref\TeiTicket.TicketManagement.Domain.dll

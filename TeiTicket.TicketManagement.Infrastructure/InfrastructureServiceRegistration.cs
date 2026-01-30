@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TeiTicket.TicketManagement.Application.Contracts.Infrastructure;
 using TeiTicket.TicketManagement.Application.Models.Mail;
+using TeiTicket.TicketManagement.Infrastructure.FileExport;
 using TeiTicket.TicketManagement.Infrastructure.Mail;
 
 namespace TeiTicket.TicketManagement.Infrastructure
@@ -17,6 +18,7 @@ namespace TeiTicket.TicketManagement.Infrastructure
         {
             services.Configure<EmailSettings>(configuration.GetSection("EmailSettings"));
             services.AddTransient<IEmaileService, EmailService>();
+            services.AddTransient<ICsvExporter, CsvExporter>();
             return services;
         }
         
