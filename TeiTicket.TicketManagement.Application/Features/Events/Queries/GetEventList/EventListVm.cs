@@ -12,5 +12,7 @@ namespace TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEven
         public string Name { get; set; }
         public DateTime Date { get; set; }
         public string ImageUrl { get; set; }
+        public int Price { get; set; }
+        public Guid CategoryId { get; set; }
     }
 }

@@ -24,31 +24,39 @@ namespace TeiTicket.TicketManagement.Application.Features.Categories.Commands
         }
 
         public async Task<CreateCategoryCommandResponse> Handle(
-            CreateCategoryCommand request,
-            CancellationToken cancellationToken)
+      CreateCategoryCommand request,
+      CancellationToken cancellationToken)
         {
-            var createCategoryCommandResponse = new CreateCategoryCommandResponse();
+            var response = new CreateCategoryCommandResponse();
             var validator = new CreateCategoryCommandValidator();
 
-            var validationResult = await validator.ValidateAsync(request);
+            var validationResult = await validator.ValidateAsync(request, cancellationToken);
 
-            if (validationResult.Errors.Count > 0)
+            if (!validationResult.IsValid)
             {
-                createCategoryCommandResponse.Success = false;
-                createCategoryCommandResponse.ValidationErrors = new List<string>();
-                foreach (var error in validationResult.Errors) 
-                {
-                    createCategoryCommandResponse.ValidationErrors.Add(error.ErrorMessage);
-                }
+                response.Success = false;
+                response.ValidationErrors = validationResult.Errors
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
 
-                if(createCategoryCommandResponse.Success)
-                {
-                    var category = new Category() { Name = request.Name };   
-                    category = await _categoryRepository.AddAsync(category);
-                    createCategoryCommandResponse.Category = _mapper.Map<CreateCategoryDto>(category);
-                }
+                return response;
             }
-            return createCategoryCommandResponse;
+
+            var category = new Category
+            {
+                Name = request.Name,
+                CategoryId = Guid.NewGuid(),
+                CreatedDate = DateTime.UtcNow,
+                LastModifiedDate = DateTime.UtcNow
+            };
+
+            category = await _categoryRepository.AddAsync(category);
+
+            response.Success = true;
+            response.Category = _mapper.Map<CreateCategoryDto>(category);
+
+            return response;
         }
+
     }
 }

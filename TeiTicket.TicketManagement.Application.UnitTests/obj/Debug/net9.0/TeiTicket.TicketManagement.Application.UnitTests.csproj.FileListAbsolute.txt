@@ -1,3 +1,8 @@
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.csproj.AssemblyReference.cache
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.AssemblyInfoInputs.cache
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.AssemblyInfo.cs
+C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.csproj.CoreCompileInputs.cache
 C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\bin\Debug\net9.0\EmptyFiles\archive\empty.7z
 C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\bin\Debug\net9.0\EmptyFiles\archive\empty.bz2
 C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\bin\Debug\net9.0\EmptyFiles\archive\empty.gz
@@ -50,11 +55,6 @@ C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.Ti
 C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\bin\Debug\net9.0\TeiTicket.TicketManagement.Domain.dll
 C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\bin\Debug\net9.0\TeiTicket.TicketManagement.Application.pdb
 C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\bin\Debug\net9.0\TeiTicket.TicketManagement.Domain.pdb
-C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.csproj.AssemblyReference.cache
-C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.AssemblyInfoInputs.cache
-C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.AssemblyInfo.cs
-C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.csproj.CoreCompileInputs.cache
 C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicke.B986932B.Up2Date
 C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\TeiTicket.TicketManagement.Application.UnitTests.dll
 C:\Users\innocent.akuh\Desktop\teiticket\TeiTicket.TicketManagement\TeiTicket.TicketManagement.Application.UnitTests\obj\Debug\net9.0\refint\TeiTicket.TicketManagement.Application.UnitTests.dll

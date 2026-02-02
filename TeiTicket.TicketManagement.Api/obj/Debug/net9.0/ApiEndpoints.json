@@ -75,7 +75,7 @@
           "application/json",
           "text/json"
         ],
-        "StatusCode": 200
+        "StatusCode": 201
       }
     ],
     "EndpointName": "AddCategory"
@@ -249,5 +249,62 @@
     "Parameters": [],
     "ReturnTypes": [],
     "EndpointName": "ExportEvents"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.OrderController",
+    "Method": "Create",
+    "RelativePath": "api/Order",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "createOrderCommand",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Orders.Commands.CreateOrderCommand",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Guid",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 201
+      }
+    ],
+    "EndpointName": "CreateOrder"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.OrderController",
+    "Method": "GetAllorders",
+    "RelativePath": "api/Order/all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[TeiTicket.TicketManagement.Application.Features.Orders.Queries.OrderListVm, TeiTicket.TicketManagement.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 0
+      }
+    ],
+    "EndpointName": "GetAllOrders"
   }
 ]

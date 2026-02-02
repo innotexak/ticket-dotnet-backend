@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using TeiTicket.TicketManagement.Application.Features.Categories.Commands;
 using TeiTicket.TicketManagement.Application.Features.Categories.Queries.GetCategoriesList;
@@ -22,7 +21,6 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<CategoriesListVm>>> GetAllCategories()
         {
-
             var categories = await _mediator.Send(new GetCategoriesListQuery());
             return Ok(categories);
         }
@@ -41,8 +39,10 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         }
 
         [HttpPost( Name = "AddCategory")]
+        [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<ActionResult<CreateCategoryCommandResponse>> Create([FromBody] CreateCategoryCommand createCategory)
         {
+            System.Diagnostics.Debug.WriteLine(createCategory);
             var response = await _mediator.Send(createCategory);
             return Ok(response);
         }
