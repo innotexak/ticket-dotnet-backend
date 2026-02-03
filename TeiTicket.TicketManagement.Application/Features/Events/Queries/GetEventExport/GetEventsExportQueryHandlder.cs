@@ -18,18 +18,18 @@ namespace TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEven
             _eventRepository = eventRepository;
             _csvExporter = csvExporter;
         }
-        public async Task<EventExportFileVm> Handle(GetEventsExportQuery request, CancellationToken cancellationToken)
-        {
-          var allEvents =  _mapper.Map<List<EventExportDto>>((await _eventRepository.ListAllAsync()).OrderBy(x=>x.Date));
-            var fileData = _csvExporter.ExportToCsv(allEvents);
-
-            var eventExportFileVm = new EventExportFileVm
+            public async Task<EventExportFileVm> Handle(GetEventsExportQuery request, CancellationToken cancellationToken)
             {
-                EventExportFileName = $"{Guid.NewGuid()}.csv",
-                ContentType = "text/csv",
-                Data = fileData
-            };
-            return eventExportFileVm;
-        }
+              var allEvents =  _mapper.Map<List<EventExportDto>>((await _eventRepository.ListAllAsync()).OrderBy(x=>x.Date));
+                var fileData = _csvExporter.ExportToCsv(allEvents);
+
+                var eventExportFileVm = new EventExportFileVm
+                {
+                    EventExportFileName = $"{Guid.NewGuid()}.csv",
+                    ContentType = "text/csv",
+                    Data = fileData
+                };
+                return eventExportFileVm;
+            }
     }
 }

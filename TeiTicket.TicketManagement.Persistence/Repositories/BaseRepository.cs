@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
+using TeiTicket.TicketManagement.Domain.Entities;
 
 namespace TeiTicket.TicketManagement.Persistence.Repositories
 {
@@ -30,6 +31,8 @@ namespace TeiTicket.TicketManagement.Persistence.Repositories
             return await _dbContext.Set<T>().FindAsync(id);
         }
 
+     
+
         public async Task<IReadOnlyList<T>> ListAllAsync()
         {
             return await _dbContext.Set<T>().ToListAsync();
@@ -40,5 +43,7 @@ namespace TeiTicket.TicketManagement.Persistence.Repositories
             _dbContext.Entry(entity).State = EntityState.Modified;
             await _dbContext.SaveChangesAsync();
         }
+
+   
     }
 }

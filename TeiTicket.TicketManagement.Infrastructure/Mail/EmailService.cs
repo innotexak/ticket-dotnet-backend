@@ -1,10 +1,6 @@
 ﻿using Microsoft.Extensions.Options;
-using SendGrid;
-using SendGrid.Helpers.Mail;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System.Net;
+using System.Net.Mail;
 using System.Threading.Tasks;
 using TeiTicket.TicketManagement.Application.Contracts.Infrastructure;
 using TeiTicket.TicketManagement.Application.Models.Mail;
@@ -13,36 +9,63 @@ namespace TeiTicket.TicketManagement.Infrastructure.Mail
 {
     public class EmailService : IEmaileService
     {
-        public EmailSettings _emailSettings { get; set; }
+        private readonly EmailSettings _emailSettings;
 
         public EmailService(IOptions<EmailSettings> mailSettings)
         {
             _emailSettings = mailSettings.Value;
         }
-        async Task<bool> IEmaileService.SendEmail(Email email)
+
+        public async Task<bool> SendEmail(Email email)
         {
-            var client = new SendGridClient(_emailSettings.ApiKey);
-            var subject = email.Subject;
-            var to = new EmailAddress(email.To);
-
-            var emailBody = email.Body;
-
-            var from = new EmailAddress
+            try
             {
-                Email = _emailSettings.FromAddress,
-                Name = _emailSettings.FromName
-            };
+                using var client = new SmtpClient("smtp.gmail.com", 587)
+                {
+                    EnableSsl = true,
+                    Credentials = new NetworkCredential(_emailSettings.FromAddress, _emailSettings.Password)
+                };
 
-            var sendGridMessage = MailHelper.CreateSingleEmail(from, to, subject, emailBody, emailBody);
-            var response = await client.SendEmailAsync(sendGridMessage);
+                // Build HTML body
+                string htmlBody = email.Body;
 
-            if(response.StatusCode == System.Net.HttpStatusCode.Accepted || response.StatusCode == System.Net.HttpStatusCode.OK)
-            {
+                if (!string.IsNullOrEmpty(email.Link))
+                {
+                    htmlBody += $@"
+                <br/><br/>
+                <a href='{email.Link}' style='
+                    display: inline-block;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    color: white;
+                    background-color: #007bff;
+                    text-decoration: none;
+                    border-radius: 5px;
+                '>Activate Account</a>
+                <br/><br/>
+                If the button doesn't work, copy and paste this link into your browser:<br/>
+                {email.Link}
+            ";
+                }
+
+                var mailMessage = new MailMessage
+                {
+                    From = new MailAddress(_emailSettings.FromAddress, _emailSettings.FromName),
+                    Subject = email.Subject,
+                    Body = htmlBody,
+                    IsBodyHtml = true
+                };
+
+                mailMessage.To.Add(email.To);
+
+                await client.SendMailAsync(mailMessage);
                 return true;
             }
-
-            return false;
-
+            catch
+            {
+                return false;
+            }
         }
+
     }
 }

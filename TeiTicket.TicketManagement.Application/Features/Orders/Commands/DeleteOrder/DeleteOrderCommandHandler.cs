@@ -24,7 +24,7 @@ namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.Delete
         public async Task<Unit> Handle(DeleteOrderCommand request, CancellationToken cancellationToken)
         {
             var @orderToDelete = await _orderRepository.GetByIdAsync(request.OrderId);
-            await _orderRepository.DeleteAsync(new Order { Id = request.OrderId });
+            await _orderRepository.DeleteAsync(@orderToDelete);
             return Unit.Value;
         }
     }

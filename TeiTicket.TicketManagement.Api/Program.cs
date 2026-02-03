@@ -1,6 +1,10 @@
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 using TeiTicket.TicketManagement.Application;
-using TeiTicket.TicketManagement.Persistence;
+using TeiTicket.TicketManagement.Application.Contracts.Infrastructure;
+using TeiTicket.TicketManagement.Application.Features.Auth.Command;
 using TeiTicket.TicketManagement.Infrastructure;
+using TeiTicket.TicketManagement.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,8 +27,26 @@ builder.Services.AddCors(options =>
                .AllowAnyMethod()
                .AllowAnyHeader();
     });
-}); 
+});
 
+
+builder.Services.AddAuthentication("Bearer")
+.AddJwtBearer("Bearer", options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey =
+            new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])
+            )
+    };
+});
+
+builder.Services.AddAuthorization();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
@@ -44,7 +66,8 @@ else
 }
 
 
-
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseCors("Open");

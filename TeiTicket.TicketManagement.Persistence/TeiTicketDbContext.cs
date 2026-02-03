@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TeiTicke.TicketManagement.Domain.Common;
 using TeiTicke.TicketManagement.Domain.Entities;
+using TeiTicket.TicketManagement.Domain.Entities;
 
 namespace TeiTicket.TicketManagement.Persistence
 {
@@ -19,6 +20,10 @@ namespace TeiTicket.TicketManagement.Persistence
         public DbSet<Event> Events { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Order> Orders { get; set; }
+
+        public DbSet<User> Users { get; set; }
+
+        public DbSet<Authentication> Authentications { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

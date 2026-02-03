@@ -18,5 +18,9 @@ namespace TeiTicket.TicketManagement.Application.Exceptions
 
 
         }
+
+        public ValidationException(string? message) : base(message)
+        {
+        }
     }
 }
