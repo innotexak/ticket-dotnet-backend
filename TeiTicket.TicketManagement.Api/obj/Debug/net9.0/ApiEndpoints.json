@@ -63,13 +63,13 @@
     "Parameters": [
       {
         "Name": "createCategory",
-        "Type": "TeiTicket.TicketManagement.Application.Features.Categories.Commands.CreateCategoryCommand",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Categories.Commands.CreateCategory.CreateCategoryCommand",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "TeiTicket.TicketManagement.Application.Features.Categories.Commands.CreateCategoryCommandResponse",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Categories.Commands.CreateCategory.CreateCategoryCommandResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -79,6 +79,61 @@
       }
     ],
     "EndpointName": "AddCategory"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.CategoryController",
+    "Method": "Update",
+    "RelativePath": "api/Category/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "updateCategoryCommand",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Categories.Commands.UpdateCategory.UpdateCategoryCommand",
+        "IsRequired": true
+      },
+      {
+        "Name": "id",
+        "Type": "",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "UpdateCategory"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.CategoryController",
+    "Method": "Delete",
+    "RelativePath": "api/Category/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "MediatR.Unit",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DeleteCategory"
   },
   {
     "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.CategoryController",
@@ -260,7 +315,7 @@
     "Parameters": [
       {
         "Name": "createOrderCommand",
-        "Type": "TeiTicket.TicketManagement.Application.Features.Orders.Commands.CreateOrderCommand",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Orders.Commands.CreateOrder.CreateOrderCommand",
         "IsRequired": true
       }
     ],
@@ -276,6 +331,57 @@
       }
     ],
     "EndpointName": "CreateOrder"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.OrderController",
+    "Method": "Update",
+    "RelativePath": "api/Order/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "updateOrderCommand",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Orders.Commands.UpdateOrder.UpdateOrderCommand",
+        "IsRequired": true
+      },
+      {
+        "Name": "id",
+        "Type": "",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "UpdateOrder"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.OrderController",
+    "Method": "Delete",
+    "RelativePath": "api/Order/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "DeleteOrder"
   },
   {
     "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.OrderController",

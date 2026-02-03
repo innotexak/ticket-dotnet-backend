@@ -31,22 +31,22 @@ namespace TeiTicket.TicketManagement.Application.Features.Events.Commands.Create
                 var @event = _mapper.Map<Event>(request);
                 @event = await _eventRepository.AddAsync(@event);
 
-            //var email = new Email()
-            //{
-            //    To = "akuhinnocent2016@gmail.com",
-            //    Body = $"A new event was created: {request}",
-            //    Subject = "A new event added"
-            //};
+            var email = new Email()
+            {
+                To = "akuhinnocent2016@gmail.com",
+                Body = $"A new event was created: {request}",
+                Subject = "A new event added"
+            };
 
-            //try
-            //{
-            //    await _emailService.SendEmail(email);
-            //}
-            //catch (Exception ex) 
-            //{
-            
-            //}
-                return @event.EventId;
+            try
+            {
+                await _emailService.SendEmail(email);
+            }
+            catch (Exception ex)
+            {
+
+            }
+            return @event.EventId;
         }
     }
 }

@@ -1,9 +1,9 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using TeiTicke.TicketManagement.Domain.Entities;
-using TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEventDetail;
-using TeiTicket.TicketManagement.Application.Features.Orders.Commands;
+
+using TeiTicket.TicketManagement.Application.Features.Orders.Commands.CreateOrder;
+using TeiTicket.TicketManagement.Application.Features.Orders.Commands.DeleteOrder;
+using TeiTicket.TicketManagement.Application.Features.Orders.Commands.UpdateOrder;
 using TeiTicket.TicketManagement.Application.Features.Orders.Queries;
 
 namespace TeiTicket.TicketManagement.Api.Controllers
@@ -15,25 +15,43 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         private readonly IMediator _mediator;
 
         public OrderController(IMediator mediator)
-        {   
+        {
             _mediator = mediator;
         }
 
-        [HttpGet("all", Name ="GetAllOrders")]
+        [HttpGet("all", Name = "GetAllOrders")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesDefaultResponseType]
         public async Task<ActionResult<List<OrderListVm>>> GetAllorders()
         {
-            var orders = await _mediator.Send(new OrderListQuery() );
+            var orders = await _mediator.Send(new OrderListQuery());
             return Ok(orders);
         }
 
-        [HttpPost(Name ="CreateOrder")]
+        [HttpPost(Name = "CreateOrder")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<ActionResult<Guid>> Create([FromBody] CreateOrderCommand createOrderCommand)
         {
             var id = await _mediator.Send(createOrderCommand);
             return Ok(id);
+        }
+
+        [HttpPut("{id}",  Name ="UpdateOrder")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult> Update([FromBody] UpdateOrderCommand updateOrderCommand)
+        {
+           await _mediator.Send(updateOrderCommand);
+            return NoContent();
+        }
+
+
+        [HttpDelete("{id}", Name = "DeleteOrder")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult> Delete (Guid id)
+        {
+            var deleteParam = new DeleteOrderCommand() { OrderId = id };
+            await _mediator.Send(deleteParam);
+            return NoContent();
         }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using TeiTicket.TicketManagement.Application.Features.Events.Commands.CreateEvent;
 using TeiTicket.TicketManagement.Application.Features.Events.Commands.DeleteEvent;
@@ -52,6 +51,7 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         [HttpPut(Name = "UpdateEvent")]
         public async Task<ActionResult> Update([FromBody] UpdateEventCommand updateEventCommand)
         {
+            System.Diagnostics.Debug.WriteLine(updateEventCommand);
             await _mediator.Send(updateEventCommand);
             return NoContent();
         }

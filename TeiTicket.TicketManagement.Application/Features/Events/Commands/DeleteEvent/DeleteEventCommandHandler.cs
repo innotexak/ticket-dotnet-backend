@@ -4,6 +4,7 @@ using AutoMapper;
 using MediatR;
 using TeiTicke.TicketManagement.Domain.Entities;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
+using TeiTicket.TicketManagement.Application.Exceptions;
 
 namespace TeiTicket.TicketManagement.Application.Features.Events.Commands.DeleteEvent
 {

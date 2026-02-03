@@ -1,6 +1,8 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using TeiTicket.TicketManagement.Application.Features.Categories.Commands;
+using TeiTicket.TicketManagement.Application.Features.Categories.Commands.CreateCategory;
+using TeiTicket.TicketManagement.Application.Features.Categories.Commands.DeleteCategory;
+using TeiTicket.TicketManagement.Application.Features.Categories.Commands.UpdateCategory;
 using TeiTicket.TicketManagement.Application.Features.Categories.Queries.GetCategoriesList;
 using TeiTicket.TicketManagement.Application.Features.Categories.Queries.GetCategoriesListWithEvent;
 
@@ -26,7 +28,7 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         }
 
 
-        [HttpGet( Name = "GetCategoriesWithEvents")]
+        [HttpGet(Name = "GetCategoriesWithEvents")]
         [ProducesDefaultResponseType]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<CategoryEventListVm>>> GetCategoriesWithEvents(bool includeHistory)
@@ -38,7 +40,7 @@ namespace TeiTicket.TicketManagement.Api.Controllers
             return Ok(categories);
         }
 
-        [HttpPost( Name = "AddCategory")]
+        [HttpPost(Name = "AddCategory")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<ActionResult<CreateCategoryCommandResponse>> Create([FromBody] CreateCategoryCommand createCategory)
         {
@@ -46,5 +48,26 @@ namespace TeiTicket.TicketManagement.Api.Controllers
             var response = await _mediator.Send(createCategory);
             return Ok(response);
         }
+
+
+        [HttpPut("{id}", Name="UpdateCategory")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult> Update([FromBody] UpdateCategoryCommand updateCategoryCommand)
+        {
+           
+            await _mediator.Send(updateCategoryCommand);
+            return NoContent();
+        }
+
+
+        [HttpDelete("{id}", Name = "DeleteCategory")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<Unit> Delete(Guid id)
+        {
+            var categoryId = new  DeleteCategoryCommand()  { CategoryId= id};
+            var result = await _mediator.Send(categoryId);
+            return result;
+        }
+
     }
 }
