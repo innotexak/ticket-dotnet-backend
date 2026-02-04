@@ -1,9 +1,6 @@
 ﻿using AutoMapper;
-using BCrypt.Net;
 using MediatR;
-using System;
-using System.Threading;
-using System.Threading.Tasks;
+using Microsoft.Extensions.Configuration;
 using TeiTicket.TicketManagement.Application.Contracts.Infrastructure;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
 using TeiTicket.TicketManagement.Application.Models.Mail;
@@ -17,25 +14,43 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Register
         private readonly IMapper _mapper;
         private readonly IUserRepository _userRepository;
         private readonly IEmaileService _emailService;
+        private readonly IConfiguration _configuration;
+        private readonly ITokenEncryptionService _tokenEncryptionService;
 
-        public RegisterUserCommandHandler(IMapper mapper,IUserRepository userRepository, IEmaileService emailService )   
+        public RegisterUserCommandHandler(IMapper mapper,IUserRepository userRepository, IEmaileService emailService , IConfiguration configuration, ITokenEncryptionService tokenEncryptionService)   
         {
             _mapper = mapper;
             _userRepository = userRepository;
             _emailService = emailService;
+            _configuration = configuration;
+            _tokenEncryptionService = tokenEncryptionService;
         }
 
         public async Task<RegisterUserCommandResponse> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
         {
+
+            var response = new RegisterUserCommandResponse();
+
+            // 0. Validate request object
+            var validator = new RegisterUserCommandValidator();
+            var validationResult = await validator.ValidateAsync(request, cancellationToken);
+
+            if(!validationResult.IsValid)
+            {
+                response.Success = false;
+                response.ValidationErrors = validationResult.Errors
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+            }
+
             // 1️ Check if user already exists
             var existingUser = await _userRepository.GetUserByEmail(u => u.Email == request.Email);
             if (existingUser != null)
             {
-                return new RegisterUserCommandResponse
-                {
-                    Success = false,
-                    Message = "User with this email already exists."
-                };
+
+                response.Success = false;
+                response.Message = "User with this email already exists.";
+                return response;
             }
 
             // 2️ Map request to User entity
@@ -54,13 +69,16 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Register
 
             // 5️ Save to database
             await _userRepository.AddAsync(user);
-
+            
+            // Encrypted UserId : To Enforce security
+            var encryptedUserId = _tokenEncryptionService.Encrypt(user.Id.ToString());
 
             var email = new Email()
             {
-                To = "akuhinnocent2016@gmail.com",
-                Body = $"A new event was created: {request}",
-                Subject = "A new event added"
+                To = request.Email,
+                Body = $"Kindly use the below link to activate your account.",
+                Subject = "Account Activation",
+                Link= $"{_configuration["AppSettings:CLIENT_DOMAIN"]}/auth/{encryptedUserId}"
             };
 
             try
@@ -69,15 +87,18 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Register
             }
             catch (Exception ex)
             {
+       
+           
+                var detailedMessage = ex.ToString();
+                throw new Exception($"SMTP Failed : {detailedMessage}");
 
             }
             // 6️ Return response
-            return new RegisterUserCommandResponse
-            {
-                Success = true,
-                Message = "User registered successfully. Please check your email to activate your account.",
-                Stage   = "Activation"
-            };
+            response.Success = true;
+            response.Message = "User registered successfully. Please check your email to activate your account.";
+            response.Stage = "Activation";
+            return response;
+            
         }
     }
 }

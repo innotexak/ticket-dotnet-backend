@@ -1,11 +1,13 @@
-﻿namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Login
+﻿using TeiTicket.TicketManagement.Application.Responses;
+
+namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Login
 {
-    public class LoginCommandResponse
+    public class LoginCommandResponse: BaseResponse
     {
         public LoginDataResponse? Data { get; set; }
-        public bool Success { get; set; }
-        public string Message { get; set; }
+
     };
+
     public class LoginDataResponse
     {
         public string AccessToken { get; set; }

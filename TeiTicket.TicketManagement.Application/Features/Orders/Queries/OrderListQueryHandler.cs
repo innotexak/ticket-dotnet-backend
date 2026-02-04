@@ -1,31 +1,47 @@
 ﻿using AutoMapper;
 using MediatR;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TeiTicke.TicketManagement.Domain.Entities;
+using TeiTicket.TicketManagement.Application.Common.Models;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
 
 namespace TeiTicket.TicketManagement.Application.Features.Orders.Queries
 {
-
-    public class OrderListQueryHandler : IRequestHandler<OrderListQuery, List<OrderListVm>>
+    public class OrderListQueryHandler
+        : IRequestHandler<OrderListQuery, PagedResult<OrderListVm>>
     {
         private readonly IMapper _mapper;
-        private readonly IAsyncRepository<Order> _orderRepository;
+        private readonly IOrderRepository _orderRepository;
 
-        public OrderListQueryHandler(IMapper mapper, IAsyncRepository<Order> orderRepository )
+        public OrderListQueryHandler(
+            IMapper mapper,
+            IOrderRepository orderRepository)
         {
             _mapper = mapper;
             _orderRepository = orderRepository;
-            
         }
-        public async Task<List<OrderListVm>> Handle(OrderListQuery request, CancellationToken cancellationToken)
+
+        public async Task<PagedResult<OrderListVm>> Handle(
+            OrderListQuery request,
+            CancellationToken cancellationToken)
         {
-            var orders = (await _orderRepository.ListAllAsync()).OrderBy(o => o.OrderPlaced);
-            return _mapper.Map<List<OrderListVm>>(orders);
+            // 🔹 Get paged data from repository
+            var pagedOrders = await _orderRepository.GetPagedAsync(
+                request.Q,
+                request.Limit,
+                request.Offset
+            );
+
+            // 🔹 Map entities to VMs
+            var mappedOrders = _mapper.Map<List<OrderListVm>>(pagedOrders.Items);
+
+            // 🔹 Return paged result
+            return new PagedResult<OrderListVm>
+            {
+                Items = mappedOrders,
+                TotalCount = pagedOrders.TotalCount,
+                Limit = request.Limit,
+                Offset = request.Offset
+            };
         }
     }
 }

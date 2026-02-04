@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TeiTicke.TicketManagement.Domain.Entities;
+using TeiTicket.TicketManagement.Application.Contracts.Infrastructure;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
 
 
@@ -18,15 +19,24 @@ namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.Create
     {
         private readonly IMapper _mapper;
         private readonly IOrderRepository _orderRepository;
+        private readonly ICurrentUserService _currentUser;
 
-        public CreateOrderCommandHandler(IMapper mapper, IOrderRepository orderRepository)
+        public CreateOrderCommandHandler(IMapper mapper, IOrderRepository orderRepository, ICurrentUserService currentUser)
         {
             _mapper = mapper;
             _orderRepository = orderRepository;
+            _currentUser = currentUser;
+
         }
 
         public async Task<Guid> Handle(CreateOrderCommand request, CancellationToken cancellationToken)
         {
+
+            if (_currentUser.UserId == null)
+                throw new UnauthorizedAccessException("User not authenticated");
+
+            var userId = _currentUser.UserId.Value;
+            request.UserId = userId;
 
             var validator = new CreateOrderCommandValidator(_orderRepository);
             var validationResult = validator.ValidateAsync(request);

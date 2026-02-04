@@ -1,9 +1,14 @@
-﻿namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Register
+﻿using TeiTicket.TicketManagement.Application.Responses;
+
+namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Register
 {
-    public class RegisterUserCommandResponse
+    public class RegisterUserCommandResponse: BaseResponse
     {
-        public string Message { get; set; }
-        public bool Success { get; set; } 
+
+        public RegisterUserCommandResponse():base()
+        {
+            
+        }
         public string Stage { get; set; }
     }
 }

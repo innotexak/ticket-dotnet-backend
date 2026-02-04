@@ -1,6 +1,7 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
+using TeiTicket.TicketManagement.Application.Common.Models;
 using TeiTicket.TicketManagement.Application.Features.Orders.Commands.CreateOrder;
 using TeiTicket.TicketManagement.Application.Features.Orders.Commands.DeleteOrder;
 using TeiTicket.TicketManagement.Application.Features.Orders.Commands.UpdateOrder;
@@ -22,12 +23,19 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         [HttpGet("all", Name = "GetAllOrders")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesDefaultResponseType]
-        public async Task<ActionResult<List<OrderListVm>>> GetAllorders()
+        public async Task<ActionResult<PagedResult<OrderListVm>>> GetAllorders(
+            [FromQuery] string? q,
+            [FromQuery] int limit = 10,
+            [FromQuery] int offset = 0
+            )
         {
-            var orders = await _mediator.Send(new OrderListQuery());
+
+            var pageParameters = new OrderListQuery() { Limit=limit, Offset=offset, Q=q};
+            var orders = await _mediator.Send(pageParameters);
             return Ok(orders);
         }
 
+        [Authorize(AuthenticationSchemes = "Bearer")]
         [HttpPost(Name = "CreateOrder")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<ActionResult<Guid>> Create([FromBody] CreateOrderCommand createOrderCommand)

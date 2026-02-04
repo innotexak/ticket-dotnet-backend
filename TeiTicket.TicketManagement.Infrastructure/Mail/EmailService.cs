@@ -20,7 +20,7 @@ namespace TeiTicket.TicketManagement.Infrastructure.Mail
         {
             try
             {
-                using var client = new SmtpClient("smtp.gmail.com", 587)
+                using var client = new SmtpClient(_emailSettings.Host, _emailSettings.Port)
                 {
                     EnableSsl = true,
                     Credentials = new NetworkCredential(_emailSettings.FromAddress, _emailSettings.Password)

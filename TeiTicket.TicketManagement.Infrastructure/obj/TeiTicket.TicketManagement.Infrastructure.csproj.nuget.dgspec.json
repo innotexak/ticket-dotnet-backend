@@ -70,10 +70,6 @@
             "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
               "version": "[9.0.0, )"
-            },
-            "Swashbuckle.AspNetCore": {
-              "target": "Package",
-              "version": "[10.1.0, )"
             }
           },
           "imports": [
@@ -178,10 +174,6 @@
             "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
               "version": "[9.0.0, )"
-            },
-            "Swashbuckle.AspNetCore": {
-              "target": "Package",
-              "version": "[10.1.0, )"
             }
           },
           "imports": [
@@ -278,10 +270,6 @@
             "SendGrid": {
               "target": "Package",
               "version": "[9.29.3, )"
-            },
-            "Swashbuckle.AspNetCore": {
-              "target": "Package",
-              "version": "[10.1.0, )"
             }
           },
           "imports": [

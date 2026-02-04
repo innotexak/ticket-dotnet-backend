@@ -32,37 +32,51 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Login
        LoginCommand request,
        CancellationToken cancellationToken)
         {
+
+            var response = new LoginCommandResponse();
+
+            //0 Validate user input 
+            var validator = new LoginCommandValidator();
+
+            var validationResult = await validator.ValidateAsync(request, cancellationToken);
+
+            if (!validationResult.IsValid)
+            {
+                response.Success = false;
+                response.ValidationErrors = validationResult.Errors
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+
+                return response;
+            }
             // 1️ Check if user exists
             var user = await _userRepository.GetUserByEmail(u => u.Email == request.Email);
 
             if (user == null)
             {
-                return new LoginCommandResponse
-                {
-                    Success = false,
-                    Message = "Invalid credentials"
-                };
+                response.Success = false;
+                response.Message = "Invalid credentials";
+
+                return response;
             }
 
             // 2️ Verify password
             var isValid = BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash);
             if (!isValid)
             {
-                return new LoginCommandResponse
-                {
-                    Success = false,
-                    Message = "Invalid credentials"
-                };
+
+                response.Success = false;
+                response.Message = "Invalid credentials";
+                return response;
             }
 
             // 3️ Check if account is activated
             if (!user.IsActivated)
             {
-                return new LoginCommandResponse
-                {
-                    Success = false,
-                    Message = "Account not activated. Please check your email to activate your account."
-                };
+
+                response.Success = false;
+                response.Message = "Account not activated. Please check your email to activate your account.";
+                return response;
             }
 
             // 4️ Generate tokens
@@ -81,7 +95,7 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Login
                 Id = Guid.NewGuid(),
                 UserId = user.Id,
                 AccessToken = _encryptionService.Encrypt(accessToken),
-                RefreshToken = _encryptionService.Encrypt(refreshToken),
+                RefreshToken = BCrypt.Net.BCrypt.HashPassword(refreshToken),
                 RefreshTokenExpiresAt = DateTime.UtcNow.AddDays(7),
                 CreatedDate = DateTime.UtcNow
             };
@@ -96,12 +110,11 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Login
                 ExpiresAt = accessTokenExpiry
             };
 
-            return new LoginCommandResponse
-            {
-                Data = loginData,
-                Success = true,
-                Message = "Login Successful"
-            };
+
+            response.Data = loginData;
+            response.Success = true;
+            response.Message = "Login Successful";
+            return response;
         }
 
 

@@ -62,5 +62,52 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command
                 int.Parse(_configuration["Jwt:AccessTokenExpiryMinutes"]!)
             );
         }
+
+
+        // ✅ NEW: Get ClaimsPrincipal from token
+        public ClaimsPrincipal GetTokenPrincipal(string token, bool ignoreExpiry = false)
+        {
+            var tokenHandler = new JwtSecurityTokenHandler();
+
+            var key = Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!);
+
+            var validationParameters = new TokenValidationParameters
+            {
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(key),
+
+                ValidateIssuer = true,
+                ValidIssuer = _configuration["Jwt:Issuer"],
+
+                ValidateAudience = true,
+                ValidAudience = _configuration["Jwt:Audience"],
+
+                ValidateLifetime = !ignoreExpiry, // 🔑 IMPORTANT
+                ClockSkew = TimeSpan.Zero
+            };
+
+            try
+            {
+                var principal = tokenHandler.ValidateToken(
+                    token,
+                    validationParameters,
+                    out SecurityToken validatedToken
+                );
+
+                if (validatedToken is not JwtSecurityToken jwtToken ||
+                    !jwtToken.Header.Alg.Equals(
+                        SecurityAlgorithms.HmacSha256,
+                        StringComparison.InvariantCultureIgnoreCase))
+                {
+                    throw new SecurityTokenException("Invalid token");
+                }
+
+                return principal;
+            }
+            catch
+            {
+                return new ClaimsPrincipal();
+            }
+        }
     }
 }

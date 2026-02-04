@@ -21,9 +21,15 @@ namespace TeiTicket.TicketManagement.Api.Controllers
 
         [HttpGet("all", Name = "GetAllCategories")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<List<CategoriesListVm>>> GetAllCategories()
+        public async Task<ActionResult<List<CategoriesListVm>>> GetAllCategories(
+            [FromQuery] string? q,
+            [FromQuery] int limit = 10,
+            [FromQuery] int offset = 0
+            )
         {
-            var categories = await _mediator.Send(new GetCategoriesListQuery());
+
+            var queryParams = new GetCategoriesListQuery() { Q = q, Limit = limit, Offset = offset };
+            var categories = await _mediator.Send(queryParams);
             return Ok(categories);
         }
 
