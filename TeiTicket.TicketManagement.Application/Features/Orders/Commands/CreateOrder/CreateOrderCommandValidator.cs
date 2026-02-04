@@ -16,10 +16,6 @@ namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.Create
         public CreateOrderCommandValidator(IOrderRepository orderRepository)
         {
             _orderRepository = orderRepository;
-            // UserId
-            RuleFor(x => x.UserId)
-                .NotEmpty()
-                .WithMessage("UserId is required.");
 
             // OrderTotal
             RuleFor(x => x.OrderTotal)
@@ -28,15 +24,11 @@ namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.Create
 
             // OrderPlaced
             RuleFor(x => x.OrderPlaced)
-                .NotEmpty()
-                .WithMessage("OrderPlaced is required.")
-                .LessThanOrEqualTo(DateTime.UtcNow)
-                .WithMessage("OrderPlaced cannot be in the future.");
+             .NotEmpty()
+             .Must(x => x <= DateTime.UtcNow)
+             .WithMessage("OrderPlaced cannot be in the future.");
 
-            // OrderPaid
-            RuleFor(x => x.OrderPaid)
-                .Must(x => x == true || x == false)
-                .WithMessage("OrderPaid must be a valid boolean value.");
+        
         }
 
     }

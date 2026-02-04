@@ -10,7 +10,6 @@ namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.Create
 {
     public class CreateOrderCommand : IRequest<Guid>
     {
-        public Guid UserId { get; set; }
 
         public int OrderTotal { get; set; }
         public DateTime OrderPlaced { get; set; }
@@ -18,7 +17,6 @@ namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.Create
         public override string ToString()
         {
             return $"Order => " +
-                   $"UserId: {UserId}, " +
                    $"OrderTotal: {OrderTotal}, " +
                    $"OrderPlaced: {OrderPlaced:yyyy-MM-dd HH:mm:ss}, " +
                    $"OrderPaid: {OrderPaid}";

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TeiTicket.TicketManagement.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+88abe14cd7b456793b2816bffe8f39f752e237d0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+078eea754582b4637209a6309fdd137820643d41")]
 [assembly: System.Reflection.AssemblyProductAttribute("TeiTicket.TicketManagement.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TeiTicket.TicketManagement.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

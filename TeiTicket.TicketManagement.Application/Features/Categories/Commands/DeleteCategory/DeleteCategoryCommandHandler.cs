@@ -1,16 +1,12 @@
 ﻿using AutoMapper;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using TeiTicke.TicketManagement.Domain.Entities;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
+using TeiTicket.TicketManagement.Application.Responses;
 
 namespace TeiTicket.TicketManagement.Application.Features.Categories.Commands.DeleteCategory
 {
-    public class DeleteCategoryCommandHandler : IRequestHandler<DeleteCategoryCommand>
+    public class DeleteCategoryCommandHandler : IRequestHandler<DeleteCategoryCommand, BaseResponse>
     {
         private readonly IMapper _mapper;
         private readonly IAsyncRepository<Category> _categoryRepository;
@@ -20,11 +16,17 @@ namespace TeiTicket.TicketManagement.Application.Features.Categories.Commands.De
           _mapper = mapper;
           _categoryRepository = categoryRepository;
         }
-        public async Task<Unit> Handle(DeleteCategoryCommand request, CancellationToken cancellationToken)
+        public async Task<BaseResponse> Handle(DeleteCategoryCommand request, CancellationToken cancellationToken)
         {
+            var response = new BaseResponse();
            var @categoryToUpdate = await _categoryRepository.GetByIdAsync(request.CategoryId);
+
               await _categoryRepository.DeleteAsync(@categoryToUpdate);
-            return Unit.Value;
+
+            response.Message = "Category deleted successfully";
+            response.Success = true;
+
+            return response;
         }
     }
 }

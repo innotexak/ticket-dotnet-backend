@@ -5,6 +5,7 @@ using TeiTicket.TicketManagement.Application.Features.Categories.Commands.Delete
 using TeiTicket.TicketManagement.Application.Features.Categories.Commands.UpdateCategory;
 using TeiTicket.TicketManagement.Application.Features.Categories.Queries.GetCategoriesList;
 using TeiTicket.TicketManagement.Application.Features.Categories.Queries.GetCategoriesListWithEvent;
+using TeiTicket.TicketManagement.Application.Responses;
 
 namespace TeiTicket.TicketManagement.Api.Controllers
 {
@@ -50,7 +51,7 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<ActionResult<CreateCategoryCommandResponse>> Create([FromBody] CreateCategoryCommand createCategory)
         {
-            System.Diagnostics.Debug.WriteLine(createCategory);
+        
             var response = await _mediator.Send(createCategory);
             return Ok(response);
         }
@@ -58,17 +59,17 @@ namespace TeiTicket.TicketManagement.Api.Controllers
 
         [HttpPut("{id}", Name="UpdateCategory")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult> Update([FromBody] UpdateCategoryCommand updateCategoryCommand)
+        public async Task<ActionResult<BaseResponse>> Update([FromBody] UpdateCategoryCommand updateCategoryCommand)
         {
            
-            await _mediator.Send(updateCategoryCommand);
-            return NoContent();
+           var response= await _mediator.Send(updateCategoryCommand);
+            return Ok(response);
         }
 
 
         [HttpDelete("{id}", Name = "DeleteCategory")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<Unit> Delete(Guid id)
+        public async Task<BaseResponse> Delete(Guid id)
         {
             var categoryId = new  DeleteCategoryCommand()  { CategoryId= id};
             var result = await _mediator.Send(categoryId);

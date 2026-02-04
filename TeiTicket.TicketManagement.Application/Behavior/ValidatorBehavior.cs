@@ -40,8 +40,7 @@ namespace TeiTicket.TicketManagement.Application.Behaviors
                             g => g.Select(f => f.ErrorMessage).ToArray()
                         );
 
-                    // If your TResponse has Success / Errors (like LoginCommandResponse)
-                    // you can cast here safely
+             
                     dynamic response = Activator.CreateInstance(typeof(TResponse));
                     response.Success = false;
                     response.Message = "Validation failed";

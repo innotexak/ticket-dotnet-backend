@@ -1,9 +1,10 @@
 ﻿using MediatR;
+using TeiTicket.TicketManagement.Application.Responses;
 
 
 namespace TeiTicket.TicketManagement.Application.Features.Events.Commands.CreateEvent
 {
-    public class CreateEventCommand: IRequest<Guid>
+    public class CreateEventCommand: IRequest<BaseResponse>
     {
         public string Name { get; set; }
         public int Price { get; set; }

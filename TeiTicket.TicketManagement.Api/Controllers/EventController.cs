@@ -6,6 +6,7 @@ using TeiTicket.TicketManagement.Application.Features.Events.Commands.UpdateEven
 using TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEventDetail;
 using TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEventList;
 using TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEventExport;
+using TeiTicket.TicketManagement.Application.Responses;
 
 
 namespace TeiTicket.TicketManagement.Api.Controllers
@@ -23,7 +24,6 @@ namespace TeiTicket.TicketManagement.Api.Controllers
 
         [HttpGet("all", Name = "GetAllEvents")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesDefaultResponseType]
         public async Task<ActionResult<List<EventListVm>>> GetAllEvents()
         {
             var events = await _mediator.Send(new GetEventsListQuery());
@@ -32,7 +32,6 @@ namespace TeiTicket.TicketManagement.Api.Controllers
 
         [HttpGet("{id}", Name = "GetEventById")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesDefaultResponseType]
         public async Task<ActionResult<EventListVm>> GetEventsByCategoryId(Guid categoryId)
         {
             var events = await _mediator.Send(new GetEventDetailQuery() { Id = categoryId });
@@ -42,10 +41,10 @@ namespace TeiTicket.TicketManagement.Api.Controllers
 
         [HttpPost(Name = "AddEvent")]
         [ProducesResponseType(StatusCodes.Status201Created)]
-        public async Task<ActionResult<Guid>> Create([FromBody] CreateEventCommand createEventCommand)
+        public async Task<ActionResult<BaseResponse>> Create([FromBody] CreateEventCommand createEventCommand)
         {
-            var id = await _mediator.Send(createEventCommand);
-            return Ok(id);
+            var response = await _mediator.Send(createEventCommand);
+            return Ok(response);
         }
 
         [HttpPut(Name = "UpdateEvent")]

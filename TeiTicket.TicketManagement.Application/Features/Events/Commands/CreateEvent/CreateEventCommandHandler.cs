@@ -5,10 +5,11 @@ using TeiTicket.TicketManagement.Application.Contracts.Infrastructure;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
 using TeiTicket.TicketManagement.Application.Exceptions;
 using TeiTicket.TicketManagement.Application.Models.Mail;
+using TeiTicket.TicketManagement.Application.Responses;
 
 namespace TeiTicket.TicketManagement.Application.Features.Events.Commands.CreateEvent
 {
-    public class CreateEventCommandHandler : IRequestHandler<CreateEventCommand, Guid>
+    public class CreateEventCommandHandler : IRequestHandler<CreateEventCommand, BaseResponse>
     {
         private readonly IMapper _mapper;
         private readonly IEventRepository _eventRepository;
@@ -21,7 +22,7 @@ namespace TeiTicket.TicketManagement.Application.Features.Events.Commands.Create
             _emailService = emailService;
         }
 
-        public async Task<Guid> Handle(CreateEventCommand request, CancellationToken cancellationToken)
+        public async Task<BaseResponse> Handle(CreateEventCommand request, CancellationToken cancellationToken)
         {
                 var validator = new CreateEventCommandValidator(_eventRepository);
                 var validationResult = await validator.ValidateAsync(request);
@@ -44,9 +45,9 @@ namespace TeiTicket.TicketManagement.Application.Features.Events.Commands.Create
             }
             catch (Exception ex)
             {
-
+                
             }
-            return @event.EventId;
+            return new BaseResponse { Message = "Event added successfully", Success = true };
         }
     }
 }

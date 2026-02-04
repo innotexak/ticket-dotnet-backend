@@ -2,6 +2,8 @@
 using TeiTicke.TicketManagement.Domain.Entities;
 using TeiTicket.TicketManagement.Application.Features.Auth.Command.Login;
 using TeiTicket.TicketManagement.Application.Features.Auth.Command.Register;
+using TeiTicket.TicketManagement.Application.Features.Auth.Command.UpdateAccount;
+using TeiTicket.TicketManagement.Application.Features.Auth.Queries.GetUserProfile;
 using TeiTicket.TicketManagement.Application.Features.Categories.Commands.CreateCategory;
 using TeiTicket.TicketManagement.Application.Features.Categories.Commands.DeleteCategory;
 using TeiTicket.TicketManagement.Application.Features.Categories.Commands.UpdateCategory;
@@ -41,6 +43,8 @@ namespace TeiTicket.TicketManagement.Application.Profiles
 
             CreateMap<User, RegisterUserCommand>().ReverseMap();
             CreateMap<User, LoginCommand>().ReverseMap();
+            CreateMap<User, UserProfileVm>();
+            CreateMap<User, UpdateAccountCommand>().ReverseMap();
 
 
         }    

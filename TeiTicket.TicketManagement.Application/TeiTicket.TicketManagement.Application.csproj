@@ -21,9 +21,5 @@
   <ItemGroup>
     <ProjectReference Include="..\TeiTicke.TicketManagement.Domain\TeiTicket.TicketManagement.Domain.csproj" />
   </ItemGroup>
-	
-  <ItemGroup>
-    <Folder Include="Features\Auth\Queries\" />
-  </ItemGroup>
 
 </Project>

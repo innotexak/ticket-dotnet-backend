@@ -73,6 +73,54 @@
   },
   {
     "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.AuthController",
+    "Method": "GetUserProfile",
+    "RelativePath": "api/Auth/profile",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "TeiTicket.TicketManagement.Application.Features.Auth.Command.Login.LoginCommandResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetUserProfile"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.AuthController",
+    "Method": "Update",
+    "RelativePath": "api/Auth/profile",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "updateAccountCommand",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Auth.Command.UpdateAccount.UpdateAccountCommand",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "TeiTicket.TicketManagement.Application.Responses.BaseResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "UpdateUserAccount"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.AuthController",
     "Method": "Refresh",
     "RelativePath": "api/Auth/refresh",
     "HttpMethod": "POST",
@@ -209,8 +257,12 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Void",
-        "MediaTypes": [],
+        "Type": "TeiTicket.TicketManagement.Application.Responses.BaseResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
         "StatusCode": 200
       }
     ],
@@ -232,7 +284,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "MediatR.Unit",
+        "Type": "TeiTicket.TicketManagement.Application.Responses.BaseResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -296,7 +348,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Guid",
+        "Type": "TeiTicket.TicketManagement.Application.Responses.BaseResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -352,15 +404,6 @@
           "text/json"
         ],
         "StatusCode": 200
-      },
-      {
-        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 0
       }
     ],
     "EndpointName": "GetEventById"
@@ -405,15 +448,6 @@
           "text/json"
         ],
         "StatusCode": 200
-      },
-      {
-        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 0
       }
     ],
     "EndpointName": "GetAllEvents"

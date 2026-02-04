@@ -36,19 +36,18 @@ namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.Create
                 throw new UnauthorizedAccessException("User not authenticated");
 
             var userId = _currentUser.UserId.Value;
-            request.UserId = userId;
+         
 
             var validator = new CreateOrderCommandValidator(_orderRepository);
-            var validationResult = validator.ValidateAsync(request);
-            //if (validationResult.Errors.Count > 0)
-            //    throw new ValidationException(validationResult);
+            await validator.ValidateAsync(request);
+
 
             var orderPayload = new Order
             {
+                UserId = userId,
                 OrderPaid = request.OrderPaid,
                 OrderTotal = request.OrderTotal,
                 CreatedBy = "System",
-                UserId = Guid.NewGuid(),
                 CreatedDate = DateTime.Now
             };
             var @order = _mapper.Map<Order>(orderPayload);
