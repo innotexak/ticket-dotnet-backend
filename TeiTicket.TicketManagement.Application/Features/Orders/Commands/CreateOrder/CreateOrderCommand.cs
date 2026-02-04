@@ -4,11 +4,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TeiTicket.TicketManagement.Application.Responses;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.CreateOrder
 {
-    public class CreateOrderCommand : IRequest<Guid>
+    public class CreateOrderCommand : IRequest<BaseResponse>
     {
 
         public int OrderTotal { get; set; }

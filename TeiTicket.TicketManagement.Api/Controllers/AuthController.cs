@@ -1,6 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using TeiTicket.TicketManagement.Application.Features.Auth.Command.ActivateAccount;
 using TeiTicket.TicketManagement.Application.Features.Auth.Command.Login;

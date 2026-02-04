@@ -48,20 +48,20 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         }
 
         [HttpPut(Name = "UpdateEvent")]
-        public async Task<ActionResult> Update([FromBody] UpdateEventCommand updateEventCommand)
+        public async Task<ActionResult<BaseResponse>> Update([FromBody] UpdateEventCommand updateEventCommand)
         {
-            System.Diagnostics.Debug.WriteLine(updateEventCommand);
-            await _mediator.Send(updateEventCommand);
-            return NoContent();
+   
+           var response = await _mediator.Send(updateEventCommand);
+            return response ;
         }
 
         [HttpDelete("{id}", Name = "DeleteEvent")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
-        public async Task<ActionResult> Delete(Guid id)
+        public async Task<ActionResult<BaseResponse>> Delete(Guid id)
         {
             var deleteEventCommand = new DeleteEventCommand() { EventId = id };
-            await _mediator.Send(deleteEventCommand);
-            return NoContent();
+            var response = await _mediator.Send(deleteEventCommand);
+            return response;
         }
 
         [HttpGet("export", Name = "ExportEvents")]

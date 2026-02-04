@@ -11,11 +11,12 @@ using System.Threading.Tasks;
 using TeiTicke.TicketManagement.Domain.Entities;
 using TeiTicket.TicketManagement.Application.Contracts.Infrastructure;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
+using TeiTicket.TicketManagement.Application.Responses;
 
 
 namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.CreateOrder
 {
-    public class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, Guid>
+    public class CreateOrderCommandHandler : IRequestHandler<CreateOrderCommand, BaseResponse>
     {
         private readonly IMapper _mapper;
         private readonly IOrderRepository _orderRepository;
@@ -29,7 +30,7 @@ namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.Create
 
         }
 
-        public async Task<Guid> Handle(CreateOrderCommand request, CancellationToken cancellationToken)
+        public async Task<BaseResponse> Handle(CreateOrderCommand request, CancellationToken cancellationToken)
         {
 
             if (_currentUser.UserId == null)
@@ -52,7 +53,8 @@ namespace TeiTicket.TicketManagement.Application.Features.Orders.Commands.Create
             };
             var @order = _mapper.Map<Order>(orderPayload);
             @order = await _orderRepository.AddAsync(orderPayload);
-            return @order.Id;
+
+            return new BaseResponse { Success = true, Message="Order created successfully." }; 
         }
     }
 }

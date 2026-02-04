@@ -6,6 +6,7 @@ using TeiTicket.TicketManagement.Application.Features.Orders.Commands.CreateOrde
 using TeiTicket.TicketManagement.Application.Features.Orders.Commands.DeleteOrder;
 using TeiTicket.TicketManagement.Application.Features.Orders.Commands.UpdateOrder;
 using TeiTicket.TicketManagement.Application.Features.Orders.Queries;
+using TeiTicket.TicketManagement.Application.Responses;
 
 namespace TeiTicket.TicketManagement.Api.Controllers
 {
@@ -38,28 +39,28 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         [Authorize(AuthenticationSchemes = "Bearer")]
         [HttpPost(Name = "CreateOrder")]
         [ProducesResponseType(StatusCodes.Status201Created)]
-        public async Task<ActionResult<Guid>> Create([FromBody] CreateOrderCommand createOrderCommand)
+        public async Task<ActionResult<BaseResponse>> Create([FromBody] CreateOrderCommand createOrderCommand)
         {
-            var id = await _mediator.Send(createOrderCommand);
-            return Ok(id);
+            var response = await _mediator.Send(createOrderCommand);
+            return Ok(response);
         }
 
         [HttpPut("{id}",  Name ="UpdateOrder")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult> Update([FromBody] UpdateOrderCommand updateOrderCommand)
+        public async Task<ActionResult<BaseResponse> >Update([FromBody] UpdateOrderCommand updateOrderCommand)
         {
-           await _mediator.Send(updateOrderCommand);
-            return NoContent();
+           var response = await _mediator.Send(updateOrderCommand);
+            return Ok(response);
         }
 
 
         [HttpDelete("{id}", Name = "DeleteOrder")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult> Delete (Guid id)
+        public async Task<ActionResult<BaseResponse>> Delete (Guid id)
         {
             var deleteParam = new DeleteOrderCommand() { OrderId = id };
-            await _mediator.Send(deleteParam);
-            return NoContent();
+            var response = await _mediator.Send(deleteParam);
+            return Ok(response);
         }
     }
 }

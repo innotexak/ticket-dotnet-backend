@@ -7,10 +7,11 @@ using System.Text;
 using System.Threading.Tasks;
 using TeiTicke.TicketManagement.Domain.Entities;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
+using TeiTicket.TicketManagement.Application.Responses;
 
 namespace TeiTicket.TicketManagement.Application.Features.Events.Commands.UpdateEvent
 {
-    public class UpdateEventCommandHandler : IRequestHandler<UpdateEventCommand, Unit>
+    public class UpdateEventCommandHandler : IRequestHandler<UpdateEventCommand, BaseResponse>
     {
         private readonly IMapper _mapper;
         private readonly IAsyncRepository<Event> _eventRepository;
@@ -21,13 +22,14 @@ namespace TeiTicket.TicketManagement.Application.Features.Events.Commands.Update
             _eventRepository = eventRepository;
         }
 
-        public async Task<Unit> Handle(UpdateEventCommand request, CancellationToken cancellationToken)
+        public async Task<BaseResponse> Handle(UpdateEventCommand request, CancellationToken cancellationToken)
         {
             var eventToUpdate = await _eventRepository.GetByIdAsync(request.EventId);
 
             _mapper.Map(request, eventToUpdate, typeof(UpdateEventCommand), typeof(Event));
             await _eventRepository.UpdateAsync(eventToUpdate);
-            return Unit.Value;
+
+            return new BaseResponse { Message = "Event updated successfully", Success = true };
         }
     }
 }
