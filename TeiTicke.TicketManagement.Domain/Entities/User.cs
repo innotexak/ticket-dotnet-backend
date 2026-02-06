@@ -4,7 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TeiTicke.TicketManagement.Domain.Common;
-using TeiTicket.TicketManagement.Domain.Enums;
+
+
 
 namespace TeiTicket.TicketManagement.Domain.Entities
 {

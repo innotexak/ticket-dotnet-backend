@@ -16,5 +16,11 @@ namespace TeiTicket.TicketManagement.Persistence.Repositories
         {
             
         }
+
+        public async Task<Authentication?> GetByUserIdAsync(Guid userId)
+        {
+            return await _dbContext.Authentications
+                .FirstOrDefaultAsync(a => a.UserId == userId);
+        }
     }
 }

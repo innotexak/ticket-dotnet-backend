@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
 using TeiTicke.TicketManagement.Domain.Entities;
+using TeiTicket.TicketManagement.Application.Features.Auth.Command.ChangePassword;
+using TeiTicket.TicketManagement.Application.Features.Auth.Command.ForgotPassword;
 using TeiTicket.TicketManagement.Application.Features.Auth.Command.Login;
 using TeiTicket.TicketManagement.Application.Features.Auth.Command.Register;
 using TeiTicket.TicketManagement.Application.Features.Auth.Command.UpdateAccount;
@@ -45,6 +47,8 @@ namespace TeiTicket.TicketManagement.Application.Profiles
             CreateMap<User, LoginCommand>().ReverseMap();
             CreateMap<User, UserProfileVm>();
             CreateMap<User, UpdateAccountCommand>().ReverseMap();
+            CreateMap<User, ChangePasswordCommand>().ReverseMap();
+            CreateMap<User, ForgotPasswordCommand>().ReverseMap();
 
 
         }    

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEventList;
 
 namespace TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEventDetail
 {

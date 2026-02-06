@@ -11,8 +11,11 @@ namespace TeiTicket.TicketManagement.Domain.Entities
     {
         public Guid Id { get; set; }
         public Guid UserId { get; set; }
-        public string AccessToken { get; set; } 
-        public string RefreshToken {get; set; }
-       public DateTime RefreshTokenExpiresAt { get; set; }
+        public string? AccessToken { get; set; } 
+        public string? RefreshToken {get; set; }
+       public DateTime? RefreshTokenExpiresAt { get; set; }
+        public string? VerificationToken { get; set; }
+        public DateTime? VerificationTokenExpiresAt { get; set; }
+        public TokenPurposeEnum? TokenPurpose { get; set; }
     }
 }

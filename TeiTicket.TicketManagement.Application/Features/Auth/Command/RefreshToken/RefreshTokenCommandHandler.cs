@@ -16,7 +16,6 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.RefreshTo
         private readonly IAsyncRepository<Authentication> _authRepository;
         private readonly ITokenService _jwtTokenGenerator;
         private readonly ITokenEncryptionService _tokenEncryption;
-
         public RefreshTokenCommandHandler(
             IMapper mapper,
             IAsyncRepository<User> userRepository,
@@ -73,13 +72,11 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.RefreshTo
                 UserId = user.Id,
                 RefreshToken = encryptedRefreshToken,
                 RefreshTokenExpiresAt = DateTime.UtcNow.AddDays(7),
-             
             };
 
             await _authRepository.AddAsync(newAuth);
 
             // 7️⃣ Return response
-
             var loginData = new LoginDataResponse
             {
                 AccessToken = newAccessToken,
@@ -91,7 +88,6 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.RefreshTo
               Message="Token refresh",
               Success=true,
               Data= loginData
-          
             };
         }
     }

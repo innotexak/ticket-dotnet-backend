@@ -15,7 +15,6 @@ namespace TeiTicket.TicketManagement.Api.Controllers
     public class OrderController : ControllerBase
     {
         private readonly IMediator _mediator;
-
         public OrderController(IMediator mediator)
         {
             _mediator = mediator;
@@ -32,8 +31,7 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         {
 
             var pageParameters = new OrderListQuery() { Limit=limit, Offset=offset, Q=q};
-            var orders = await _mediator.Send(pageParameters);
-            return Ok(orders);
+            return await _mediator.Send(pageParameters);
         }
 
         [Authorize(AuthenticationSchemes = "Bearer")]
@@ -41,26 +39,26 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<ActionResult<BaseResponse>> Create([FromBody] CreateOrderCommand createOrderCommand)
         {
-            var response = await _mediator.Send(createOrderCommand);
-            return Ok(response);
+            return await _mediator.Send(createOrderCommand);
         }
 
+        [Authorize(AuthenticationSchemes = "Bearer")]
         [HttpPut("{id}",  Name ="UpdateOrder")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<BaseResponse> >Update([FromBody] UpdateOrderCommand updateOrderCommand)
         {
-           var response = await _mediator.Send(updateOrderCommand);
-            return Ok(response);
+           return await _mediator.Send(updateOrderCommand);
+    
         }
 
-
+        [Authorize(AuthenticationSchemes = "Bearer")]
         [HttpDelete("{id}", Name = "DeleteOrder")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<BaseResponse>> Delete (Guid id)
         {
             var deleteParam = new DeleteOrderCommand() { OrderId = id };
-            var response = await _mediator.Send(deleteParam);
-            return Ok(response);
+            return await _mediator.Send(deleteParam);
+;
         }
     }
 }

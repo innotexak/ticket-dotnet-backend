@@ -16,6 +16,7 @@ namespace TeiTicket.TicketManagement.Persistence
             services.AddScoped<IEventRepository, EventRepository>();
             services.AddScoped<IOrderRepository, OrderRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IAuthenticationRepository, AuthRepository>();
             return services;
         
         }

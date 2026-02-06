@@ -11,10 +11,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("953f64f2-80a2-4a18-b7bf-2d3985c86d06")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("TeiTicket.TicketManagement.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e2b06ce00896ec3aaa86b1e5499e401c7241e16a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+073095a4eca113747f54f49600ee8be45f555da9")]
 [assembly: System.Reflection.AssemblyProductAttribute("TeiTicket.TicketManagement.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TeiTicket.TicketManagement.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

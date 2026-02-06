@@ -1,11 +1,6 @@
 ﻿using AutoMapper;
 using Azure.Core;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using TeiTicket.TicketManagement.Application.Contracts.Infrastructure;
 using TeiTicket.TicketManagement.Application.Contracts.Persistence;
 using TeiTicket.TicketManagement.Domain.Entities;
@@ -16,11 +11,17 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Login
     {
         private readonly IMapper _mapper;
         private readonly IUserRepository _userRepository;
-        private readonly IAsyncRepository<Authentication> _authRepository;
+        private readonly IAuthenticationRepository _authRepository;
         private readonly ITokenService _tokenService;
         private readonly ITokenEncryptionService _encryptionService;
 
-        public LoginCommandHandler(IMapper mapper, IUserRepository userRepository, IAsyncRepository<Authentication> authRepository, ITokenService tokenService, ITokenEncryptionService encryptionService)
+        public LoginCommandHandler(
+            IMapper mapper, 
+            IUserRepository userRepository, 
+            IAuthenticationRepository authRepository, 
+            ITokenService tokenService, 
+            ITokenEncryptionService encryptionService
+            )
         {
           _mapper = mapper;
             _userRepository = userRepository;
@@ -90,27 +91,34 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command.Login
             var accessTokenExpiry = _tokenService.GetAccessTokenExpiry();
 
             // 5️ Save authentication record
-            var auth = new Authentication
-            {
-                Id = Guid.NewGuid(),
-                UserId = user.Id,
-                AccessToken = _encryptionService.Encrypt(accessToken),
-                RefreshToken = BCrypt.Net.BCrypt.HashPassword(refreshToken),
-                RefreshTokenExpiresAt = DateTime.UtcNow.AddDays(7),
-                CreatedDate = DateTime.UtcNow
-            };
+            var auth = await _authRepository.GetByUserIdAsync(user.Id);
 
-            await _authRepository.AddAsync(auth);
+            auth.AccessToken = _encryptionService.Encrypt(accessToken);
+            auth.RefreshToken = BCrypt.Net.BCrypt.HashPassword(refreshToken);
+            auth.RefreshTokenExpiresAt = DateTime.UtcNow.AddDays(7);
+            auth.TokenPurpose = null;
+            auth.RefreshTokenExpiresAt = null;
+            auth.CreatedBy = "system";
+            auth.LastModifiedBy = null;
+            auth.LastModifiedDate= DateTime.UtcNow;
+
+
+  
+            await _authRepository.UpdateAsync(auth);
 
             // 6️ Prepare response data
             var loginData = new LoginDataResponse
             {
                 AccessToken = accessToken,
                 RefreshToken = refreshToken,
-                ExpiresAt = accessTokenExpiry
+                ExpiresAt = accessTokenExpiry,
+                UserName = user.UserName,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Role = user.Role
             };
 
-
+            _mapper.Map<LoginCommandResponse>(response);
             response.Data = loginData;
             response.Success = true;
             response.Message = "Login Successful";

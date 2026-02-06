@@ -13,5 +13,6 @@ namespace TeiTicket.TicketManagement.Application.Models.Mail
         public string Subject { get; set; }
 
         public string? Link { get; set; }
+        public string? BtnText { get; set; }
     }
 }

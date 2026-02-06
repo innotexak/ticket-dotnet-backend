@@ -6,7 +6,8 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using TeiTicket.TicketManagement.Application.Contracts.Infrastructure;
-using TeiTicket.TicketManagement.Domain.Enums;
+using TeiTicket.TicketManagement.Domain.Entities;
+
 
 namespace TeiTicket.TicketManagement.Application.Features.Auth.Command
 {
@@ -63,7 +64,15 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command
             );
         }
 
+        public ClaimsPrincipal GetClaimsFromToken(string token)
+        {
+            var handler = new JwtSecurityTokenHandler();
+            var jwtToken = handler.ReadJwtToken(token);
 
+            var claimsIdentity = new ClaimsIdentity(jwtToken.Claims);
+
+            return new ClaimsPrincipal(claimsIdentity);
+        }
         // ✅ NEW: Get ClaimsPrincipal from token
         public ClaimsPrincipal GetTokenPrincipal(string token, bool ignoreExpiry = false)
         {
@@ -109,5 +118,29 @@ namespace TeiTicket.TicketManagement.Application.Features.Auth.Command
                 return new ClaimsPrincipal();
             }
         }
+
+        public string GenerateVerificationToken(Guid userId, string email)
+        {
+            var claims = new[]
+            {
+        new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
+        new Claim(JwtRegisteredClaimNames.Email, email),
+        new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+    };
+
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+            var token = new JwtSecurityToken(
+                issuer: _configuration["Jwt:Issuer"],
+                audience: _configuration["Jwt:Audience"],
+                claims: claims,
+                expires: DateTime.UtcNow.AddMinutes(int.Parse(_configuration["AppSettings:VerificationTokenExpiryMinutes"]!)),
+                signingCredentials: creds
+            );
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
     }
 }

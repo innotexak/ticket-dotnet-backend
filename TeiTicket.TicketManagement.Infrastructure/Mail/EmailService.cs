@@ -28,6 +28,7 @@ namespace TeiTicket.TicketManagement.Infrastructure.Mail
 
                 // Build HTML body
                 string htmlBody = email.Body;
+                string btnText = email.BtnText;
 
                 if (!string.IsNullOrEmpty(email.Link))
                 {
@@ -41,7 +42,7 @@ namespace TeiTicket.TicketManagement.Infrastructure.Mail
                     background-color: #007bff;
                     text-decoration: none;
                     border-radius: 5px;
-                '>Activate Account</a>
+                '>{btnText}</a>
                 <br/><br/>
                 If the button doesn't work, copy and paste this link into your browser:<br/>
                 {email.Link}

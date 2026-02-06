@@ -9,5 +9,6 @@ namespace TeiTicket.TicketManagement.Application.Contracts.Persistence
 {
     public interface IAuthenticationRepository: IAsyncRepository<Authentication>
     {
+        Task<Authentication?> GetByUserIdAsync(Guid userId);
     }
 }

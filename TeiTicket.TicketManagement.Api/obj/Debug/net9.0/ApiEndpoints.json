@@ -33,7 +33,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "MediatR.Unit",
+        "Type": "TeiTicket.TicketManagement.Application.Responses.BaseResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -43,6 +43,60 @@
       }
     ],
     "EndpointName": "ActivateAccount"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.AuthController",
+    "Method": "ChangePassword",
+    "RelativePath": "api/Auth/change/password",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "changePasswordCommand",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Auth.Command.ChangePassword.ChangePasswordCommand",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "TeiTicket.TicketManagement.Application.Responses.BaseResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ChangeUserPassword"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.AuthController",
+    "Method": "SendForgotMail",
+    "RelativePath": "api/Auth/forgot/password",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "forgotPasswordCommand",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Auth.Command.ForgotPassword.ForgotPasswordCommand",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "TeiTicket.TicketManagement.Application.Responses.BaseResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "SendForgotMailForPassword"
   },
   {
     "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.AuthController",
@@ -81,7 +135,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "TeiTicket.TicketManagement.Application.Features.Auth.Command.Login.LoginCommandResponse",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Auth.Queries.GetUserProfile.UserProfileVm",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -95,7 +149,7 @@
   {
     "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.AuthController",
     "Method": "Update",
-    "RelativePath": "api/Auth/profile",
+    "RelativePath": "api/Auth/profile/update",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -172,6 +226,33 @@
       }
     ],
     "EndpointName": "RegisterUser"
+  },
+  {
+    "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.AuthController",
+    "Method": "ResetPassword",
+    "RelativePath": "api/Auth/reset/password",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "resetPasswordCommand",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Auth.Command.ResetPassword.ResetPasswordCommand",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "TeiTicket.TicketManagement.Application.Responses.BaseResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "ResetPassword"
   },
   {
     "ContainingType": "TeiTicket.TicketManagement.Api.Controllers.CategoryController",
@@ -321,7 +402,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[TeiTicket.TicketManagement.Application.Features.Categories.Queries.GetCategoriesList.CategoriesListVm, TeiTicket.TicketManagement.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "TeiTicket.TicketManagement.Application.Common.Models.PagedResult\u00601[[TeiTicket.TicketManagement.Application.Features.Categories.Queries.GetCategoriesList.CategoriesListVm, TeiTicket.TicketManagement.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -407,7 +488,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEventList.EventListVm",
+        "Type": "TeiTicket.TicketManagement.Application.Features.Events.Queries.GetEventDetail.EventDetailVm",
         "MediaTypes": [
           "text/plain",
           "application/json",

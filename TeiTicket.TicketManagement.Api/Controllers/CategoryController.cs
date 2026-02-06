@@ -1,5 +1,7 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TeiTicket.TicketManagement.Application.Common.Models;
 using TeiTicket.TicketManagement.Application.Features.Categories.Commands.CreateCategory;
 using TeiTicket.TicketManagement.Application.Features.Categories.Commands.DeleteCategory;
 using TeiTicket.TicketManagement.Application.Features.Categories.Commands.UpdateCategory;
@@ -22,16 +24,14 @@ namespace TeiTicket.TicketManagement.Api.Controllers
 
         [HttpGet("all", Name = "GetAllCategories")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<List<CategoriesListVm>>> GetAllCategories(
+        public async Task<ActionResult<PagedResult<CategoriesListVm>>> GetAllCategories(
             [FromQuery] string? q,
             [FromQuery] int limit = 10,
             [FromQuery] int offset = 0
             )
         {
-
             var queryParams = new GetCategoriesListQuery() { Q = q, Limit = limit, Offset = offset };
-            var categories = await _mediator.Send(queryParams);
-            return Ok(categories);
+            return await _mediator.Send(queryParams);
         }
 
 
@@ -42,38 +42,33 @@ namespace TeiTicket.TicketManagement.Api.Controllers
         {
             GetCategoriesListWithEventQuery getCategoriesListWithEventQuery =
                 new GetCategoriesListWithEventQuery(includeHistory) { IncludeHistory = includeHistory };
+            return await _mediator.Send(getCategoriesListWithEventQuery);
 
-            var categories = await _mediator.Send(getCategoriesListWithEventQuery);
-            return Ok(categories);
         }
-
+        [Authorize(AuthenticationSchemes = "Bearer")]
         [HttpPost(Name = "AddCategory")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<ActionResult<CreateCategoryCommandResponse>> Create([FromBody] CreateCategoryCommand createCategory)
         {
-        
-            var response = await _mediator.Send(createCategory);
-            return Ok(response);
+            return await _mediator.Send(createCategory);
         }
 
-
+        [Authorize(AuthenticationSchemes = "Bearer")]
         [HttpPut("{id}", Name="UpdateCategory")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<BaseResponse>> Update([FromBody] UpdateCategoryCommand updateCategoryCommand)
         {
-           
-           var response= await _mediator.Send(updateCategoryCommand);
-            return Ok(response);
+           return await _mediator.Send(updateCategoryCommand);
         }
 
-
+        [Authorize(AuthenticationSchemes = "Bearer")]
         [HttpDelete("{id}", Name = "DeleteCategory")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<BaseResponse> Delete(Guid id)
         {
             var categoryId = new  DeleteCategoryCommand()  { CategoryId= id};
-            var result = await _mediator.Send(categoryId);
-            return result;
+            return await _mediator.Send(categoryId);
+
         }
 
     }
